@@ -1,9 +1,146 @@
 <!DOCTYPE html>
-<html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AMI Insights – Dashboard Overview</title>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans:wght@400;600;700&family=Saira:wght@600;700&display=swap" rel="stylesheet">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/js/all.min.js"></script>
+<style>
+:root{
+  color-scheme:light;
+  --orange:#ff5715; --navy:#0f357a; --ink:#101828; --mute:#6b7280; --faint:#9ca3af;
+  --bg:#f9fafb; --surface:#fff; --line:#e5e7eb; --chip:#f3f4f6;
+  --blue-tint:#e6e9f0; --blue-ink:#0f357a; --or-tint:#ffede6; --or-ink:#c2410c;
+}
+@media (prefers-color-scheme:dark){
+  :root{
+    color-scheme:dark;
+    --ink:#f3f4f6; --mute:#a7b0be; --faint:#8b94a3;
+    --bg:#0f141d; --surface:#171e2a; --line:#2b3444; --chip:#222b3a;
+    --blue-tint:#22304d; --blue-ink:#a9c1ff; --or-tint:#3d241b; --or-ink:#ffab85;
+  }
+}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:'Noto Sans',system-ui,sans-serif;background:var(--bg);color:var(--ink);display:flex;min-height:100vh}
+h1,.brand b,.value,.time{font-family:'Saira','Noto Sans',sans-serif}
+
+aside{width:345px;flex:none;background:var(--surface);border-right:1px solid var(--line)}
+.brand{height:76px;display:flex;align-items:center;gap:16px;padding:0 24px;border-bottom:1px solid var(--line);margin-bottom:13px}
+.brand b{display:block;font-size:21px}
+.brand small{display:block;font-size:13px;color:var(--faint)}
+nav a{display:flex;align-items:center;gap:20px;height:48px;padding:0 26px;margin-bottom:2px;text-decoration:none;color:var(--ink);font-size:17px;border-radius:8px}
+nav a svg{width:20px;color:var(--navy)}
+nav a.or svg{color:var(--orange)}
+nav a:hover{background:var(--chip)}
+nav a.active{background:var(--orange);color:#fff;font-weight:600;box-shadow:0 4px 12px #ff571555}
+nav a.active svg{color:#fff}
+nav h2{font-size:13px;color:var(--faint);letter-spacing:.6px;padding:24px 24px 10px}
+@media (prefers-color-scheme:dark){nav a svg{color:var(--blue-ink)}}
+
+main{flex:1;min-width:0}
+header{min-height:82px;display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between;padding:12px 20px 12px 29px;background:var(--surface);border-bottom:1px solid var(--line)}
+h1{font-size:25px}
+header p{font-size:14px;color:var(--mute)}
+.tools{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.pill,button{height:39px;display:flex;align-items:center;gap:8px;border-radius:8px;padding:0 14px;font:600 16px 'Noto Sans',sans-serif}
+.pill{background:var(--chip);color:var(--mute);font-weight:400;font-size:14px}
+.pill svg{color:var(--orange)}
+.time{color:var(--ink);font-weight:600}
+button{cursor:pointer;background:var(--surface);color:var(--ink);border:1px solid var(--line)}
+button.primary{background:var(--navy);border-color:var(--navy);color:#fff}
+button:focus-visible,a:focus-visible{outline:3px solid var(--orange);outline-offset:2px}
+
+.filterbar{height:40px;display:flex;align-items:center;gap:11px;padding:0 24px 0 29px;background:var(--surface);border-bottom:1px solid var(--line);font-size:14px;color:var(--faint)}
+.filterbar strong{font-size:12px}
+.filterbar a{margin-left:auto;color:var(--orange);font-weight:600;text-decoration:none}
+
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:24px;padding:38px 29px 16px 39px}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:24px;box-shadow:0 1px 3px #0000000d}
+.top{display:flex;justify-content:space-between;align-items:center;margin-bottom:20px}
+.icon{width:53px;height:53px;border-radius:12px;display:grid;place-items:center;font-size:22px}
+.badge{font-size:12px;font-weight:700;padding:3px 12px;border-radius:20px}
+.blue .icon,.blue .badge{background:var(--blue-tint);color:var(--blue-ink)}
+.orange .icon,.orange .badge{background:var(--or-tint);color:var(--or-ink)}
+.orange .icon{color:var(--orange)}
+.label{font-size:14px;font-weight:600;color:var(--mute);text-transform:uppercase}
+.value{font-size:34px;font-weight:700;line-height:1.3;margin-bottom:12px}
+.note{font-size:14px;color:var(--mute)}
+
+@media (max-width:900px){
+  body{flex-direction:column}
+  aside{width:100%;border-right:0;border-bottom:1px solid var(--line);padding-bottom:8px}
+  .cards{padding:20px}
+}
+</style>
+</head>
 <body>
 
-<h1>My First Heading</h1>
-<p>My first paragraph.</p>
+<aside>
+  <div class="brand">
+    <svg width="50" height="46" viewBox="-25 -23 50 46" fill="#ff5715" aria-hidden="true">
+      <path id="p" d="M-3-5C-9-12-9-21-2-22C5-22 8-16 4-12C1-9 3-5-3-5Z"/>
+      <use href="#p" transform="rotate(72)"/><use href="#p" transform="rotate(144)"/>
+      <use href="#p" transform="rotate(216)"/><use href="#p" transform="rotate(288)"/>
+    </svg>
+    <div><b>AMI Insights</b><small>Analytics Platform</small></div>
+  </div>
+  <nav>
+    <a href="#" class="active"><i class="fa-solid fa-house"></i>Dashboard</a>
+    <h2>DATA MANAGEMENT</h2>
+    <a href="#"><i class="fa-solid fa-chart-bar"></i>CI Report</a>
+    <a href="#" class="or"><i class="fa-solid fa-chart-line"></i>MI Report</a>
+    <h2>ANALYTICS</h2>
+    <a href="#" class="or"><i class="fa-solid fa-satellite-dish"></i>Live Progress</a>
+  </nav>
+</aside>
 
+<main>
+  <header>
+    <div>
+      <h1>Dashboard Overview</h1>
+      <p>Welcome back, Dinesh Singh</p>
+    </div>
+    <div class="tools">
+      <div class="pill"><i class="fa-solid fa-database"></i>Updated <span class="time" id="updated">29 Dec, 18:21</span></div>
+      <div class="pill"><i class="fa-solid fa-clock"></i><span class="time" id="clock">6:28:44 pm</span></div>
+      <button type="button"><i class="fa-solid fa-filter"></i>Filters</button>
+      <button type="button" class="primary" onclick="location.reload()"><i class="fa-solid fa-rotate"></i>Refresh</button>
+    </div>
+  </header>
+
+  <div class="filterbar">
+    <i class="fa-solid fa-filter"></i><strong>SHOWING</strong><span>All data · no filters applied</span>
+    <a href="#"><i class="fa-solid fa-sliders"></i> Change</a>
+  </div>
+
+  <section class="cards">
+    <article class="card blue">
+      <div class="top"><div class="icon"><i class="fa-solid fa-clipboard-list"></i></div><span class="badge">CI</span></div>
+      <div class="label">Consumer Indexing</div><div class="value">3,86,557</div><div class="note">survey records</div>
+    </article>
+    <article class="card orange">
+      <div class="top"><div class="icon"><i class="fa-solid fa-bolt"></i></div><span class="badge">MI</span></div>
+      <div class="label">Meter Installations</div><div class="value">2,48,461</div><div class="note">meters installed</div>
+    </article>
+    <article class="card blue">
+      <div class="top"><div class="icon"><i class="fa-solid fa-map-location-dot"></i></div><span class="badge">Circles</span></div>
+      <div class="label">Active Circles</div><div class="value">12</div><div class="note">geographic coverage</div>
+    </article>
+    <article class="card orange">
+      <div class="top"><div class="icon"><i class="fa-solid fa-layer-group"></i></div><span class="badge">Total</span></div>
+      <div class="label">Combined Records</div><div class="value">6,35,018</div><div class="note">CI + MI across system</div>
+    </article>
+  </section>
+</main>
+
+<script>
+const clock = document.getElementById('clock');
+function tick(){
+  clock.textContent = new Date().toLocaleTimeString('en-IN',{hour:'numeric',minute:'2-digit',second:'2-digit',hour12:true});
+}
+tick();
+setInterval(tick,1000);
+</script>
 </body>
 </html>
